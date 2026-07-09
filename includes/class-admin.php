@@ -44,30 +44,9 @@ class CIZIC_Admin {
     }
 
     public function customers_page() {
-        ?>
-        <div class="wrap">
-            <h1>Customers</h1>
 
-            <a href="#" class="page-title-action">Add New Customer</a>
+    require_once CIZIC_PLUGIN_PATH . 'templates/customers-list.php';
 
-            <table class="widefat striped" style="margin-top:20px;">
-                <thead>
-                    <tr>
-                        <th>Customer Code</th>
-                        <th>Name</th>
-                        <th>Phone</th>
-                        <th>City</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="4" style="text-align:center;">
-                            No customers found.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <?php
-    }
+}
+
 }

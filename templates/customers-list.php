@@ -1,0 +1,40 @@
+<?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+?>
+
+<div class="wrap">
+
+    <h1 class="wp-heading-inline">Customers</h1>
+
+    <a href="#" class="page-title-action">Add New Customer</a>
+
+    <hr class="wp-header-end">
+
+    <table class="widefat striped">
+        <thead>
+            <tr>
+                <th width="120">Customer Code</th>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>CUS001</td>
+                <td>Demo Customer</td>
+                <td>9876543210</td>
+                <td>demo@gmail.com</td>
+                <td>Trivandrum</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
