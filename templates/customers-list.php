@@ -8,7 +8,9 @@ if (!defined('ABSPATH')) {
 
     <h1 class="wp-heading-inline">Customers</h1>
 
-    <a href="#" class="page-title-action">Add New Customer</a>
+    <a href="<?php echo admin_url('admin.php?page=cizic-add-customer'); ?>" class="page-title-action">
+    Add New Customer
+</a>
 
     <hr class="wp-header-end">
 

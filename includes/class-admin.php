@@ -32,6 +32,14 @@ class CIZIC_Admin {
             'cizic-customers',
             array($this, 'customers_page')
         );
+        add_submenu_page(
+    'cizic',
+    'Add Customer',
+    null,
+    'manage_options',
+    'cizic-add-customer',
+    array($this, 'customer_form_page')
+);
     }
 
     public function dashboard_page() {
@@ -46,6 +54,12 @@ class CIZIC_Admin {
     public function customers_page() {
 
     require_once CIZIC_PLUGIN_PATH . 'templates/customers-list.php';
+
+}
+
+public function customer_form_page() {
+
+    require_once CIZIC_PLUGIN_PATH . 'templates/customer-form.php';
 
 }
 
