@@ -3,6 +3,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+require_once CIZIC_PLUGIN_PATH . 'admin/class-quotations.php';
 
 class CIZIC_Admin {
 
@@ -32,6 +33,15 @@ class CIZIC_Admin {
             'cizic-customers',
             array($this, 'customers_page')
         );
+
+        add_submenu_page(
+    'cizic',
+    'Quotations',
+    'Quotations',
+    'manage_options',
+    'cizic-quotations',
+    array(new CIZIC_Quotations(), 'quotations_page')
+);
         add_submenu_page(
     'cizic',
     'Add Customer',
