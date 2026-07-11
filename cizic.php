@@ -20,6 +20,7 @@ define('CIZIC_PLUGIN_URL', plugin_dir_url(__FILE__));
 
 require_once CIZIC_PLUGIN_PATH . 'includes/class-admin.php';
 require_once CIZIC_PLUGIN_PATH . 'admin/class-customers.php';
+require_once CIZIC_PLUGIN_PATH . 'admin/class-quotations.php';
 require_once CIZIC_PLUGIN_PATH . 'includes/class-install.php';
 
 register_activation_hook(__FILE__, array('CIZIC_Install', 'install'));
@@ -30,6 +31,7 @@ function cizic_start() {
     $admin->run();
 
     $customers = new CIZIC_Customers();
+    $quotations = new CIZIC_Quotations();
 
 }
 

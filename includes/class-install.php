@@ -22,8 +22,27 @@ class CIZIC_Install {
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY (id)
         ) $charset_collate;";
+$quotation_table = $wpdb->prefix . 'cizic_quotations';
+
+$sql2 = "CREATE TABLE $quotation_table (
+    id BIGINT(20) NOT NULL AUTO_INCREMENT,
+    quotation_no VARCHAR(20) NOT NULL,
+    quotation_type VARCHAR(20) NOT NULL,
+    customer_id BIGINT(20) NOT NULL,
+    subject VARCHAR(255),
+    building_name VARCHAR(255),
+    attention VARCHAR(255),
+    payment_terms TEXT,
+    installation_terms TEXT,
+    warranty_period VARCHAR(100),
+    scope_of_work LONGTEXT,
+    status VARCHAR(30) DEFAULT 'Draft',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) $charset_collate;";
 
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         dbDelta($sql);
+        dbDelta($sql2);
     }
 }
