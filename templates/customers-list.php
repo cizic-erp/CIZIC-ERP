@@ -40,3 +40,37 @@ if (!defined('ABSPATH')) {
     </table>
 
 </div>
+
+<div class="wrap">
+
+    <h1 class="wp-heading-inline">Quotations</h1>
+
+    <a href="<?php echo admin_url('admin.php?page=cizic-add-quotation'); ?>"
+       class="page-title-action">
+       Add New Quotation
+    </a>
+
+    <hr class="wp-header-end">
+
+    <table class="widefat striped">
+        <thead>
+            <tr>
+                <th>Quotation No</th>
+                <th>Type</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td colspan="5">No quotations found.</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>

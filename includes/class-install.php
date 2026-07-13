@@ -27,7 +27,7 @@ $quotation_table = $wpdb->prefix . 'cizic_quotations';
 $sql2 = "CREATE TABLE $quotation_table (
     id BIGINT(20) NOT NULL AUTO_INCREMENT,
     quotation_no VARCHAR(20) NOT NULL,
-    quotation_type VARCHAR(20) NOT NULL,
+    quotation_type VARCHAR(50) NOT NULL,
     customer_id BIGINT(20) NOT NULL,
     subject VARCHAR(255),
     building_name VARCHAR(255),
@@ -37,12 +37,30 @@ $sql2 = "CREATE TABLE $quotation_table (
     warranty_period VARCHAR(100),
     scope_of_work LONGTEXT,
     status VARCHAR(30) DEFAULT 'Draft',
+    subtotal DECIMAL(12,2) DEFAULT 0,
+vat_type VARCHAR(20),
+vat_amount DECIMAL(12,2) DEFAULT 0,
+grand_total DECIMAL(12,2) DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+) $charset_collate;";
+$item_table = $wpdb->prefix . 'cizic_quotation_items';
+
+$sql3 = "CREATE TABLE $item_table (
+    id BIGINT(20) NOT NULL AUTO_INCREMENT,
+    quotation_id BIGINT(20) NOT NULL,
+    sl_no INT NOT NULL,
+    description TEXT,
+    qty DECIMAL(10,2) DEFAULT 0,
+    unit VARCHAR(50),
+    unit_price DECIMAL(12,2) DEFAULT 0,
+    total_price DECIMAL(12,2) DEFAULT 0,
     PRIMARY KEY (id)
 ) $charset_collate;";
 
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         dbDelta($sql);
         dbDelta($sql2);
+        dbDelta($sql3);
     }
 }

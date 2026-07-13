@@ -50,6 +50,14 @@ class CIZIC_Admin {
     'cizic-add-customer',
     array($this, 'customer_form_page')
 );
+add_submenu_page(
+    'cizic',
+    'Add Quotation',
+    null,
+    'manage_options',
+    'cizic-add-quotation',
+    array(new CIZIC_Quotations(), 'quotation_form_page')
+);
     }
 
     public function dashboard_page() {
