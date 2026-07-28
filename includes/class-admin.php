@@ -58,6 +58,38 @@ add_submenu_page(
     'cizic-add-quotation',
     array(new CIZIC_Quotations(), 'quotation_form_page')
 );
+add_submenu_page(
+    'cizic',
+    'View Quotation',
+    null,
+    'manage_options',
+    'cizic-view-quotation',
+    array(new CIZIC_Quotations(), 'quotation_view_page')
+);
+add_submenu_page(
+    'cizic',
+    'Quotation PDF',
+    null,
+    'manage_options',
+    'cizic-pdf',
+    array(new CIZIC_Quotations(), 'quotation_pdf_page')
+);
+add_submenu_page(
+    'cizic',
+    'Duplicate Quotation',
+    null,
+    'manage_options',
+    'cizic-duplicate-quotation',
+    array(new CIZIC_Quotations(), 'duplicate_quotation')
+);
+add_submenu_page(
+    'cizic',
+    'Quotation PDF',
+    null,
+    'manage_options',
+    'cizic-pdf',
+    array(new CIZIC_Quotations(),'generate_pdf')
+);
     }
 
     public function dashboard_page() {

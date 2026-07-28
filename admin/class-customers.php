@@ -7,9 +7,7 @@ if (!defined('ABSPATH')) {
 class CIZIC_Customers {
 
     public function __construct() {
-
         add_action('admin_init', array($this, 'save_customer'));
-
     }
 
     public function save_customer() {
@@ -26,19 +24,20 @@ class CIZIC_Customers {
 
         $table = $wpdb->prefix . 'cizic_customers';
 
-        $wpdb->insert(
+        $result = $wpdb->insert(
             $table,
             array(
                 'customer_code' => 'CUS' . time(),
                 'customer_name' => sanitize_text_field($_POST['customer_name']),
-                'phone' => sanitize_text_field($_POST['phone']),
-                'city' => ''
+                'phone'         => sanitize_text_field($_POST['phone']),
+                'address'       => sanitize_textarea_field($_POST['address']),
+                'email'         => sanitize_email($_POST['email']),
+                'city'          => ''
             )
         );
 
         wp_redirect(admin_url('admin.php?page=cizic-customers'));
         exit;
-
     }
 
 }

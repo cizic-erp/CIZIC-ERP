@@ -85,16 +85,34 @@ echo $customer
 
 <td>
 
-<a class="button button-small" href="#">
-View
+<a class="button button-small"
+href="<?php echo admin_url('admin.php?page=cizic-view-quotation&id=' . $quotation->id); ?>">
+    View
 </a>
 
-<a class="button button-small" href="#">
+<a class="button button-small"
+href="?page=cizic-add-quotation&action=edit&id=<?php echo $quotation->id; ?>">
+Edit
+</a>
+
+<a class="button button-small"
+href="?page=cizic-pdf&id=<?php echo $quotation->id; ?>">
 PDF
 </a>
 
-<a class="button button-small" href="#">
-Edit
+<a class="button button-small"
+style="min-width:70px;text-align:center;"
+href="<?php echo admin_url('admin.php?page=cizic-duplicate-quotation&id=' . $quotation->id); ?>">
+Duplicate
+</a>
+
+<a class="button button-small button-link-delete"
+href="<?php echo wp_nonce_url(
+    admin_url('admin.php?page=cizic-quotations&action=delete&id=' . $quotation->id),
+    'delete_quotation_' . $quotation->id
+); ?>"
+onclick="return confirm('Are you sure you want to delete this quotation?');">
+Delete
 </a>
 
 </td>

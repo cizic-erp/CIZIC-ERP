@@ -16,32 +16,32 @@ if (!defined('ABSPATH')) {
     <table class="form-table">
 
             <tr>
-                <th>Customer Name</th>
-                <td>
-                    <input type="text" name="customer_name" class="regular-text" required>
-                </td>
-            </tr>
+    <th>Customer Name</th>
+    <td>
+        <input type="text" name="customer_name" class="regular-text" required>
+    </td>
+</tr>
 
-            <tr>
-                <th>Company Name</th>
-                <td>
-                    <input type="text" name="company_name" class="regular-text">
-                </td>
-            </tr>
+<tr>
+    <th>Phone</th>
+    <td>
+        <input type="text" name="phone" class="regular-text">
+    </td>
+</tr>
 
-            <tr>
-                <th>Phone</th>
-                <td>
-                    <input type="text" name="phone" class="regular-text">
-                </td>
-            </tr>
+<tr>
+    <th>Email</th>
+    <td>
+        <input type="email" name="email" class="regular-text">
+    </td>
+</tr>
 
-            <tr>
-                <th>Email</th>
-                <td>
-                    <input type="email" name="email" class="regular-text">
-                </td>
-            </tr>
+<tr>
+    <th>Address</th>
+    <td>
+        <textarea name="address" rows="3" cols="70"></textarea>
+    </td>
+</tr>
 
         </table>
 
